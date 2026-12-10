@@ -1,27 +1,12 @@
 package com.example.api.data.remote
 
-import com.example.api.data.remote.dto.AuthResponse
-import com.example.api.data.remote.dto.DataResponse
-import com.example.api.data.remote.dto.LoginRequest
-import com.example.api.data.remote.dto.MessageResponse
-import com.example.api.data.remote.dto.PageResponse
-import com.example.api.data.remote.dto.PokemonDto
-import com.example.api.data.remote.dto.RegisterRequest
-import com.example.api.data.remote.dto.StorePokemonRequest
-import com.example.api.data.remote.dto.TrainerDto
-import com.example.api.data.remote.dto.UpdatePokemonRequest
-import com.example.api.data.remote.dto.UpdateTrainerRequest
-import retrofit2.http.Body
-import retrofit2.http.DELETE
-import retrofit2.http.GET
-import retrofit2.http.PATCH
-import retrofit2.http.POST
-import retrofit2.http.Path
-import retrofit2.http.Query
+import com.example.api.data.remote.dto.*
+import retrofit2.http.*
 
-interface PokeApiService{
+interface PokeApiService {
+
     @POST("register")
-    suspend fun register(@Body body: RegisterRequest) : AuthResponse
+    suspend fun register(@Body body: RegisterRequest): AuthResponse
 
     @POST("login")
     suspend fun login(@Body body: LoginRequest): AuthResponse
@@ -29,33 +14,36 @@ interface PokeApiService{
     @POST("logout")
     suspend fun logout(): MessageResponse
 
-    @GET("trainers")
-    suspend fun getTrainers(@Query("page") page: Int =1 ): PageResponse<TrainerDto>
+    // Dueños
+    @GET("owners")
+    suspend fun getOwners(@Query("page") page: Int = 1): PageResponse<OwnerDto>
 
-    @GET("trainers/{id}")
-    suspend fun getTrainer(@Path("id") id: Int): DataResponse<TrainerDto>
+    @GET("owners/{id}")
+    suspend fun getOwner(@Path("id") id: Int): DataResponse<OwnerDto>
 
-    @PATCH("trainers/{id}")
-    suspend fun updateTrainer(@Path("id") id: Int, @Body body: UpdateTrainerRequest): DataResponse<TrainerDto>
+    @PATCH("owners/{id}")
+    suspend fun updateOwner(@Path("id") id: Int, @Body body: UpdateOwnerRequest): DataResponse<OwnerDto>
 
-    @DELETE("trainers/{id}")
-    suspend fun deleteTrainer(@Path("id") id: Int): MessageResponse
+    @DELETE("owners/{id}")
+    suspend fun deleteOwner(@Path("id") id: Int): MessageResponse
 
-    @GET("pokemons")
-    suspend fun getMyPokemon(@Query("page")page: Int = 1): PageResponse<PokemonDto>
+    // Mascotas: {kind} vale "dogs" o "cats"
+    @GET("{kind}")
+    suspend fun getMyPets(@Path("kind") kind: String, @Query("page") page: Int = 1): PageResponse<PetDto>
 
-    @POST("pokemons")
-    suspend fun createPokemon(@Body body: StorePokemonRequest): DataResponse<PokemonDto>
+    @POST("{kind}")
+    suspend fun createPet(@Path("kind") kind: String, @Body body: PetRequest): DataResponse<PetDto>
 
-    @GET("pokemons/{id}")
-    suspend fun getPokemon(@Path("id") id: Int): DataResponse<PokemonDto>
+    @GET("{kind}/{id}")
+    suspend fun getPet(@Path("kind") kind: String, @Path("id") id: Int): DataResponse<PetDto>
 
-    @PATCH("pokemons/{id}")
-    suspend fun updatePokemon(
+    @PATCH("{kind}/{id}")
+    suspend fun updatePet(
+        @Path("kind") kind: String,
         @Path("id") id: Int,
-        @Body body : UpdatePokemonRequest
-    ): DataResponse<PokemonDto>
+        @Body body: UpdatePetRequest
+    ): DataResponse<PetDto>
 
-    @DELETE("pokemons/{id}")
-    suspend fun deletePokemon(@Path("id") id: Int): MessageResponse
+    @DELETE("{kind}/{id}")
+    suspend fun deletePet(@Path("kind") kind: String, @Path("id") id: Int): MessageResponse
 }
