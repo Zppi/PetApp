@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.api.PokeTrainerApp
+import com.example.api.PetApp
 import com.example.api.data.ApiResult
 import com.example.api.data.repository.AuthRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,7 +14,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import okhttp3.Call
 
 data class LoginUiState(
     val email: String = "",
@@ -79,7 +78,7 @@ class LoginViewModel(private val repo: AuthRepository) : ViewModel() {
         val Factory = viewModelFactory {
             initializer {
                 val app = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY]
-                as PokeTrainerApp
+                as PetApp
                 LoginViewModel(app.container.authRepository)
             }
         }

@@ -3,7 +3,7 @@ package com.example.api.data.remote
 import com.example.api.data.remote.dto.*
 import retrofit2.http.*
 
-interface PokeApiService {
+interface PetApiService {
 
     @POST("register")
     suspend fun register(@Body body: RegisterRequest): AuthResponse

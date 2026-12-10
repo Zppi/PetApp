@@ -2,7 +2,7 @@ package com.example.api.data.repository
 
 import com.example.api.data.ApiResult
 import com.example.api.data.model.PetKind
-import com.example.api.data.remote.PokeApiService
+import com.example.api.data.remote.PetApiService
 import com.example.api.data.remote.dto.PetRequest
 import com.example.api.data.remote.dto.UpdatePetRequest
 import com.example.api.data.safeApiCall
@@ -15,7 +15,7 @@ sealed interface PetChange{
     data class Released(val kind: PetKind, val id: Int) : PetChange
 }
 
-class PetRepository(private val api: PokeApiService){
+class PetRepository(private val api: PetApiService){
     private val _changes = MutableSharedFlow<PetChange>(extraBufferCapacity = 1)
     val changes: SharedFlow<PetChange> = _changes.asSharedFlow()
 

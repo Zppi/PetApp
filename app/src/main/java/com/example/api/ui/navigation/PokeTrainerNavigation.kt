@@ -19,7 +19,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import com.example.api.PokeTrainerApp
+import com.example.api.PetApp
 import com.example.api.data.AuthEvents
 import com.example.api.ui.screens.auth.LoginScreen
 import com.example.api.ui.screens.auth.RegisterScreen
@@ -34,7 +34,7 @@ import com.example.api.ui.screens.trainers.TrainerScreen
 
 @Composable
 fun PokeTrainerNavigation(){
-    val container = (LocalContext.current.applicationContext as PokeTrainerApp).container
+    val container = (LocalContext.current.applicationContext as PetApp).container
     val activity = LocalActivity.current
 
     val backStack = rememberNavBackStack(Splash)

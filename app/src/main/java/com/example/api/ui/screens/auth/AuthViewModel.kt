@@ -1,19 +1,13 @@
 package com.example.api.ui.screens.auth
 
-import android.app.Application
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.example.api.data.ApiResult
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.api.PokeTrainerApp
+import com.example.api.PetApp
 import com.example.api.data.local.TokenManager
-import com.example.api.data.remote.NetworkModule
 import com.example.api.data.repository.AuthRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -67,7 +61,7 @@ class AuthViewModel(private val repo: AuthRepository, private val sesion: TokenM
         val factory = viewModelFactory {
             initializer {
                 val app = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY]
-                as PokeTrainerApp
+                as PetApp
                 AuthViewModel(app.container.authRepository, app.container.tokenManager)
             }
         }

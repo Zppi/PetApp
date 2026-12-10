@@ -10,7 +10,7 @@ import com.example.api.BuildConfig
 object RetrofitClient {
     private val BASE_URL: String = BuildConfig.BASE_URL
 
-    fun create(session: TokenManager): PokeApiService {
+    fun create(session: TokenManager): PetApiService {
         val client = OkHttpClient.Builder()
             .addInterceptor { chain ->
                 val request = chain.request().newBuilder()
@@ -26,6 +26,6 @@ object RetrofitClient {
             .client(client)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
-            .create(PokeApiService::class.java)
+            .create(PetApiService::class.java)
     }
 }

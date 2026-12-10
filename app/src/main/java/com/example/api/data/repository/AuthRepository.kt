@@ -2,13 +2,13 @@ package com.example.api.data.repository
 
 import com.example.api.data.ApiResult
 import com.example.api.data.local.TokenManager
-import com.example.api.data.remote.PokeApiService
+import com.example.api.data.remote.PetApiService
 import com.example.api.data.remote.dto.LoginRequest
 import com.example.api.data.remote.dto.RegisterRequest
 import com.example.api.data.remote.dto.OwnerDto
 import com.example.api.data.safeApiCall
 
-class AuthRepository(private val api: PokeApiService, private val session: TokenManager) {
+class AuthRepository(private val api: PetApiService, private val session: TokenManager) {
 
     suspend fun register(
         name: String,

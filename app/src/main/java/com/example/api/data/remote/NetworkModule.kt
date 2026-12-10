@@ -11,7 +11,7 @@
     object NetworkModule {
         private val BASE_URL: String = BuildConfig.BASE_URL
 
-        fun createApi(tokenManager: TokenManager): PokeApiService {
+        fun createApi(tokenManager: TokenManager): PetApiService {
             val logging = HttpLoggingInterceptor().apply {
                 level = if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BODY
                 else HttpLoggingInterceptor.Level.NONE
@@ -22,6 +22,6 @@
                 .readTimeout(15, TimeUnit.SECONDS).callTimeout(25, TimeUnit.SECONDS).build()
 
             return Retrofit.Builder().baseUrl(BASE_URL).client(cliente).addConverterFactory(
-                GsonConverterFactory.create()).build().create(PokeApiService::class.java)
+                GsonConverterFactory.create()).build().create(PetApiService::class.java)
         }
     }
