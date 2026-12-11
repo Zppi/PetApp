@@ -13,16 +13,16 @@ class TokenManager(context: Context) {
     private val dataStore = context.applicationContext.dataStore
     private val tokenKey = stringPreferencesKey("token")
 
-    private val trainerIdKey = intPreferencesKey("trainer_id")
+    private val ownerIdKey = intPreferencesKey("owner_id")
 
     suspend fun getOwnerId(): Int? =
-        dataStore.data.map { it[trainerIdKey] }.first()
+        dataStore.data.map { it[ownerIdKey] }.first()
 
 
     suspend fun saveSession(token: String, trainerId: Int){
         dataStore.edit {
             it[tokenKey] = token
-            it[trainerIdKey] = trainerId
+            it[ownerIdKey] = trainerId
         }
     }
 
