@@ -18,7 +18,7 @@ import kotlinx.coroutines.launch
 data class RegisterUiState(
     val name: String = "",
     val email: String = "",
-    val region: String = "Kanto",
+    val phone: String = "",
     val password: String = "",
     val passwordConfirmation: String = "",
     val isLoading: Boolean = false,
@@ -40,9 +40,9 @@ class RegisterViewModel(private val repo: AuthRepository) : ViewModel() {
         _uistate.update { it.copy(password = v, fielErros = it.fielErros - "password") }
 
     fun onConfirmatioChange(v: String) =
-        _uistate.update { it.copy(passwordConfirmation = v, fielErros = it.fielErros - "password") }
+        _uistate.update { it.copy(passwordConfirmation = v, fielErros = it.fielErros - "password_confirmation") }
 
-    fun onRegionChange(v: String) = _uistate.update { it.copy(region = v) }
+    fun onPhoneChange(v: String) = _uistate.update { it.copy(phone = v, fielErros = it.fielErros - "phone") }
 
     fun register() {
         val s = _uistate.value
@@ -61,7 +61,7 @@ class RegisterViewModel(private val repo: AuthRepository) : ViewModel() {
                 )
             }
             val result = repo.register(
-                s.name, s.email, s.password, s.passwordConfirmation, s.region
+                s.name, s.email, s.password, s.passwordConfirmation, s.phone
             )
             when (result) {
                 is ApiResult.Success<*> ->
@@ -88,6 +88,7 @@ class RegisterViewModel(private val repo: AuthRepository) : ViewModel() {
         if (s.password.isBlank()) e["password"] = "La contra es requerida"
         if (s.password != s.passwordConfirmation)
             e["password_confirmation"] = "Las contras no coinciden"
+        if (s.phone.length>20) e["phone"] = "maximo 20 caracteres"
         return e
     }
 
