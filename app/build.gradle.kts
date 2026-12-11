@@ -16,8 +16,7 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
-        buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:8000/api/\"")
-
+        buildConfigField("String", "BASE_URL", "\"http://127.0.0.1:8000/api/\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -67,3 +66,10 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.0")
     implementation("androidx.datastore:datastore-preferences:1.1.7")
 }
+
+val adbReverse by tasks.registering(Exec::class) {
+    val adb = androidComponents.sdkComponents.adb.get().asFile.absolutePath
+    commandLine(adb, "reverse", "tcp:8000", "tcp:8000")
+    isIgnoreExitValue = true
+}
+tasks.named("preBuild") { dependsOn(adbReverse) }

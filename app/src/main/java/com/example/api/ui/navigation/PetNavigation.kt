@@ -24,16 +24,16 @@ import com.example.api.data.AuthEvents
 import com.example.api.ui.screens.auth.LoginScreen
 import com.example.api.ui.screens.auth.RegisterScreen
 import com.example.api.ui.screens.auth.SplashScreen
-import com.example.api.ui.screens.pokemon.CreatePokemonScreen
-import com.example.api.ui.screens.pokemon.EditPokemonScreen
-import com.example.api.ui.screens.pokemon.MyPokemonScreen
-import com.example.api.ui.screens.pokemon.PokemonDetailScreen
+import com.example.api.ui.screens.owners.OwnerDetailScreen
+import com.example.api.ui.screens.owners.OwnersScreen
+import com.example.api.ui.screens.pets.CreatePetScreen
+import com.example.api.ui.screens.pets.EditPetScreen
+import com.example.api.ui.screens.pets.MyPetsScreen
+import com.example.api.ui.screens.pets.PetDetailScreen
 import com.example.api.ui.screens.profile.ProfileScreen
-import com.example.api.ui.screens.trainers.TrainerDetailScreen
-import com.example.api.ui.screens.trainers.TrainerScreen
 
 @Composable
-fun PokeTrainerNavigation(){
+fun PetNavigation(){
     val container = (LocalContext.current.applicationContext as PetApp).container
     val activity = LocalActivity.current
 
@@ -82,55 +82,57 @@ fun PokeTrainerNavigation(){
                     SplashScreen(
                         tokenManager = container.tokenManager,
                         onResult = {hayToken ->
-                            navigator.replaceAll(if (hayToken) MyPokemon else Login)
+                            navigator.replaceAll(if (hayToken) MyPets else Login)
                         }
                     )
                 }
                 entry<Login>{
                     LoginScreen(
-                        onLoggedIn = {navigator.replaceAll(MyPokemon)},
+                        onLoggedIn = {navigator.replaceAll(MyPets)},
                         onRegisterClick = {navigator.navigate(Register)}
                     )
                 }
                 entry<Register>{
                     RegisterScreen(
                         onBack = {navigator.goBack()},
-                        onRegistered = {navigator.replaceAll(MyPokemon)}
+                        onRegistered = {navigator.replaceAll(MyPets)}
                     )
                 }
-                entry<MyPokemon>{
-                    MyPokemonScreen(
-                        onPokemonClick = {id -> navigator.navigate(PokemonDetail(id))},
-                        onAddClick = {navigator.navigate(CreatePokemon)},
-                        onLoggedOut = {navigator.replaceAll(Login)}
+                entry<MyPets>{
+                    MyPetsScreen(
+                        onPetClick = {kind, id -> navigator.navigate(PetDetail(kind, id))},
+                        onAddClick = {kind -> navigator.navigate(CreatePet(kind))}
                     )
                 }
 
-                entry<CreatePokemon>{
-                    CreatePokemonScreen(
+                entry<CreatePet>{ key ->
+                    CreatePetScreen(
+                        kind = key.kind,
                         onBack = {navigator.goBack()},
-                        onSaved = {id -> navigator.replaceTop(PokemonDetail(id))}
+                        onSaved = {kind, id -> navigator.replaceTop(PetDetail(kind, id))}
                     )
                 }
 
-                entry<PokemonDetail>{ key ->
-                    PokemonDetailScreen(
+                entry<PetDetail>{ key ->
+                    PetDetailScreen(
+                        kind = key.kind,
                         id = key.id,
                         onBack = {navigator.goBack()},
-                        onEdit = {id -> navigator.navigate(EditPokemon(id))},
-                        onTrainerClick = {id -> navigator.navigate(TrainerDetail(id))}
+                        onEdit = {kind, id -> navigator.navigate(EditPet(kind, id))},
+                        onOwnerClick = {id -> navigator.navigate(OwnerDetail(id))}
                     )
                 }
 
-                entry<EditPokemon> { key ->
-                    EditPokemonScreen(
+                entry<EditPet> { key ->
+                    EditPetScreen (
+                        kind = key.kind,
                         id = key.id,
                         onBack = {navigator.goBack()}
                     )
                 }
-                entry<Trainers>{
-                    TrainerScreen(
-                        onTrainerClick = {id -> navigator.navigate(TrainerDetail(id))}
+                entry<Owners>{
+                    OwnersScreen(
+                        onOwnerClick = {id -> navigator.navigate(OwnerDetail(id))}
                     )
                 }
                 entry<Profile>{
@@ -139,11 +141,11 @@ fun PokeTrainerNavigation(){
                     )
                 }
 
-                entry<TrainerDetail> { key ->
-                    TrainerDetailScreen(
+                entry< OwnerDetail> { key ->
+                    OwnerDetailScreen (
                         id= key.id,
                         onBack = {navigator.goBack()},
-                        onPokemonClick = {id -> navigator.navigate(PokemonDetail(id))},
+                        onPetClick = { kind, id -> navigator.navigate(PetDetail(kind, id)) },
                         onEditProfile = {navigator.switchTab(TopLevelDestination.PROFILE)}
                     )
 

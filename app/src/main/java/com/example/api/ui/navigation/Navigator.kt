@@ -3,16 +3,13 @@ package com.example.api.ui.navigation
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 
-class Navigator(private val backStack: NavBackStack<NavKey>){
-    val current : NavKey? get() = backStack.lastOrNull()
+class Navigator(private val backStack: NavBackStack<NavKey> ){
+    val current: NavKey? get() = backStack.lastOrNull()
 
-    fun navigate(key: NavKey) {
-        backStack.add(key)
-    }
+    fun navigate(key: NavKey){backStack.add(key) }
 
-    fun goBack(): Boolean = if (backStack.size >1){
-        backStack.removeLastOrNull(); true
-    }else false
+    fun goBack(): Boolean =
+        if (backStack.size>1) {backStack.removeLastOrNull(); true} else false
 
     fun replaceTop(key: NavKey){
         backStack.removeLastOrNull()
@@ -26,7 +23,7 @@ class Navigator(private val backStack: NavBackStack<NavKey>){
 
     fun switchTab(tab: TopLevelDestination){
         backStack.clear()
-        backStack.add(MyPokemon)
-        if (tab.key != MyPokemon) backStack.add(tab.key)
+        backStack.add(TopLevelDestination.PETS.key)
+        if (tab != TopLevelDestination.PETS) backStack.add(tab.key)
     }
 }

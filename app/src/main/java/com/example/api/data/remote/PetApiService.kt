@@ -14,7 +14,6 @@ interface PetApiService {
     @POST("logout")
     suspend fun logout(): MessageResponse
 
-    // Dueños
     @GET("owners")
     suspend fun getOwners(@Query("page") page: Int = 1): PageResponse<OwnerDto>
 
@@ -27,7 +26,6 @@ interface PetApiService {
     @DELETE("owners/{id}")
     suspend fun deleteOwner(@Path("id") id: Int): MessageResponse
 
-    // Mascotas: {kind} vale "dogs" o "cats"
     @GET("{kind}")
     suspend fun getMyPets(@Path("kind") kind: String, @Query("page") page: Int = 1): PageResponse<PetDto>
 
