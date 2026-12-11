@@ -19,10 +19,10 @@ class TokenManager(context: Context) {
         dataStore.data.map { it[ownerIdKey] }.first()
 
 
-    suspend fun saveSession(token: String, trainerId: Int){
+    suspend fun saveSession(token: String, ownerId: Int){
         dataStore.edit {
             it[tokenKey] = token
-            it[ownerIdKey] = trainerId
+            it[ownerIdKey] = ownerId
         }
     }
 
