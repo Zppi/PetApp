@@ -15,7 +15,7 @@ class TokenManager(context: Context) {
 
     private val trainerIdKey = intPreferencesKey("trainer_id")
 
-    suspend fun getTrainerId(): Int? =
+    suspend fun getOwnerId(): Int? =
         dataStore.data.map { it[trainerIdKey] }.first()
 
 

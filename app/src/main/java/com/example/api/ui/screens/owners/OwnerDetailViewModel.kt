@@ -44,7 +44,7 @@ class OwnerDetailViewModel(
             when (val result = repository.getOwner(id))
             {
                 is ApiResult.Success -> {
-                    _isMe.value = result.data.id == tokenManager.getTrainerId()
+                    _isMe.value = result.data.id == tokenManager.getOwnerId()
                     _uiState.value = UiState.Succes(result.data)
                 }
                 is ApiResult.Error -> {

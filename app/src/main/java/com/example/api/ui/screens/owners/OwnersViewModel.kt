@@ -34,7 +34,7 @@ class OwnersViewModel(
     val myId: StateFlow<Int?> = _myId.asStateFlow()
 
     init {
-        viewModelScope.launch { _myId.value = tokenManager.getTrainerId() }
+        viewModelScope.launch { _myId.value = tokenManager.getOwnerId() }
         load()
         viewModelScope.launch {
             petRepository.changes.collect { fetch(refresh = true) }

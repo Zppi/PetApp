@@ -13,6 +13,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -21,7 +22,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -31,19 +31,28 @@ import com.example.api.data.model.PetKind
 
 @Composable
 fun PetImage(url: String?, contentDescription: String?, size: Dp, modifier: Modifier = Modifier) {
-    val reemplazo = rememberVectorPainter(Icons.Filled.Favorite)
-    AsyncImage(
-        model = url,
-        contentDescription = contentDescription,
-        placeholder = reemplazo,
-        error = reemplazo,
-        fallback = reemplazo, // cuando foto_url viene null
-        contentScale = ContentScale.Crop,
+    Box(
         modifier = modifier
             .size(size)
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.secondaryContainer)
-    )
+            .background(MaterialTheme.colorScheme.secondaryContainer),
+        contentAlignment = Alignment.Center
+    ){
+        Icon(
+            imageVector = Icons.Filled.Favorite,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.5f),
+            modifier = Modifier.size(size * 0.45f)
+        )
+        if (!url.isNullOrBlank()){
+            AsyncImage(
+                model = url,
+                contentDescription = contentDescription,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
+    }
 }
 
 @Composable
@@ -108,19 +117,19 @@ fun ErrorBox(message: String, onRetry: () -> Unit, modifier: Modifier = Modifier
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(message, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
-        Button(onClick = onRetry){Text("Reintentar")}
+        Button(onClick = onRetry) { Text("Reintentar") }
     }
 }
 
 fun PetKind.plural(): String = if (this == PetKind.DOG) "Perros" else "Gatos"
 
-fun edadTexto(edad: Int): String = when (edad){
+fun edadTexto(edad: Int): String = when (edad) {
     0 -> "Menos de 1 año"
     1 -> "1 año"
     else -> "$edad años"
 }
 
-fun conteoMascotas(perros: Int, gatos: Int): String{
+fun conteoMascotas(perros: Int, gatos: Int): String {
     val p = if (perros == 1) "1 perro" else "$perros perros"
     val g = if (gatos == 1) "1 gato" else "$gatos gatos"
     return "$p · $g"

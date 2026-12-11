@@ -54,7 +54,7 @@ class PetDetailViewModel(
             when (val result = repository.getPet(kind, id))
             {
                 is ApiResult.Success -> {
-                    _isOwner.value = result.data.owner_id == tokenManager.getTrainerId()
+                    _isOwner.value = result.data.owner_id == tokenManager.getOwnerId()
                     _uiState.value = UiState.Succes(result.data)
                 }
                 is ApiResult.Error -> {

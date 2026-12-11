@@ -70,7 +70,7 @@ class ProfileViewModel(
     {
         viewModelScope.launch {
             _uiState.update { it.copy(loadState = UiState.Loading) }
-            val id = tokenManager.getTrainerId()
+            val id = tokenManager.getOwnerId()
             if (id == null) {
                 _uiState.update { it.copy(sessionClosed = true) }
                 return@launch

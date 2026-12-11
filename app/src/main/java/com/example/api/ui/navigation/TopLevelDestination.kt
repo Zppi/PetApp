@@ -9,6 +9,6 @@ import androidx.navigation3.runtime.NavKey
 
 enum class TopLevelDestination(val key:NavKey, val label:String, val icon: ImageVector ){
     PETS(MyPets, "Mis mascotas", Icons.Filled.Favorite),
-    OWNERS(Owners, "Duenios", Icons.Filled.Face),
+    OWNERS(Owners, "Dueños", Icons.Filled.Face),
     PROFILE(Profile, "Perfil", Icons.Filled.Person)
 }
